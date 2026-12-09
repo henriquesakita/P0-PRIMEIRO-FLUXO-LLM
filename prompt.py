@@ -11,3 +11,11 @@ Cada questão deve ter:
 Responda SOMENTE com JSON válido, sem texto antes ou depois e sem blocos de código,
 neste formato:
 {"questoes": [{"enunciado": "...", "alternativas": {"A": "...", "B": "...", "C": "...", "D": "..."}, "resposta_correta": "B", "justificativa": "..."}]}"""
+
+def montar_mensagens(texto, quantidade):
+    return [
+        {"role": "system", "content": PROMPT_SISTEMA},
+        {"role": "user", "content": f"Crie {quantidade} questões a partir deste texto:\n\n{texto}"},
+    ]
+
+
